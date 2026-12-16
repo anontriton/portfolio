@@ -2,7 +2,7 @@
 
 Source for [iversonlai.dev](https://iversonlai.dev), the personal site of Iverson Lai.
 
-A terminal-themed single-page app: a `neofetch` hero with an interactive ASCII portrait, a live ASCII ocean in the background, a GitHub activity graph, and a contact form that emails me. Built with React, Vite, Tailwind CSS v4, and React Router; deployed on Vercel with one serverless function. Colours are [Catppuccin Mocha](https://catppuccin.com).
+A terminal-themed single-page app: a `neofetch` hero with an interactive ASCII portrait, a live ASCII ocean in the background, a GitHub activity graph, and a contact form that emails me. Built with React, Vite, Tailwind CSS v4, and React Router; deployed on Vercel with two serverless functions. Colours are [Catppuccin Mocha](https://catppuccin.com).
 
 ## Develop
 
@@ -31,7 +31,7 @@ Everything on the site except blog posts comes from [`src/data.ts`](src/data.ts)
   ```
 
 - **Project videos** — put a short muted clip in `public/videos/` and set the project's `video`. Its `image` becomes the poster frame.
-- **Activity graph** — `scripts/fetch-contributions.mjs` pulls the last year of GitHub contributions before every `dev` and `build`. If it can't reach GitHub, the graph is hidden.
+- **Activity graph** — `scripts/fetch-contributions.mjs` pulls the last year of GitHub contributions before every `dev` and `build` for the first paint; on the deployed site the page then refreshes it from [`api/contributions.ts`](api/contributions.ts) (cached for an hour), so it stays current without a redeploy. If neither can reach GitHub, the graph is hidden.
 
 ## Blog
 

@@ -6,10 +6,12 @@ type Day = { date: string; level: number; count: number }
 
 const levels = ['bg-raised', 'bg-green/25', 'bg-green/45', 'bg-green/70', 'bg-green']
 
-// GitHub-style contribution grid, built from data fetched at build time
-// (scripts/fetch-contributions.mjs). Renders nothing if the fetch failed.
+// GitHub-style contribution grid. Paints straight away from the copy fetched
+// at build time (scripts/fetch-contributions.mjs), then swaps in today's from
+// /api/contributions so it doesn't go stale between deploys. Renders nothing
+// if both are empty.
 export default function ActivityGraph() {
-  const days = data.days as Day[]
+  const [days, setDays] = useState(data.days as Day[])
   const scroller = useRef<HTMLDivElement>(null)
   const [tip, setTip] = useState<{ day: Day; x: number; y: number } | null>(null)
 
@@ -17,6 +19,19 @@ export default function ActivityGraph() {
   useEffect(() => {
     const el = scroller.current
     if (el) el.scrollLeft = el.scrollWidth
+  }, [])
+
+  useEffect(() => {
+    let live = true
+    fetch('/api/contributions')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh: { days?: Day[] } | null) => {
+        if (live && fresh?.days?.length) setDays(fresh.days)
+      })
+      .catch(() => {}) // offline, or `npm run dev` where there is no /api: keep the build-time copy
+    return () => {
+      live = false
+    }
   }, [])
 
   if (days.length === 0) return null
