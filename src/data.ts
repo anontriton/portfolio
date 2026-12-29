@@ -378,73 +378,75 @@ static func get_cells_in_range(start_cell: Vector2i, range_value: int) -> Array[
     file: 'touchline',
     tagline: 'A Fantasy Premier League decision assistant that shows its working.',
     description:
-      "Touchline answers one question each week: what should I do with my team? It projects every player's expected points from underlying stats, minutes, and fixtures, then weighs transfers, captaincy, lineups, and chips against those numbers. Home opens on the week's transfer call, with captaincy, lineup, and chips under it, and every recommendation breaks down into the parts behind it, so you can see why it's suggested and how confident it is. I use it regularly as my own app on my phone; the public demo gives you a random squad to play with on a weekly copy of real data.",
+      "Fantasy Premier League is a game where you pick a squad of real footballers and score points from how they play each week. Touchline tells you what to do with your team: who to buy and sell, who to captain, and when to play your chips (one-off boosts). It predicts every player's points, turns those predictions into a clear recommendation, and shows the reasoning behind it. I built it for myself and use it regularly; the public demo gives you a random squad to try it with.",
     year: '2026',
     tags: ['web', 'ml'],
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'SQLite', 'Drizzle', 'Claude API', 'Tailwind', 'shadcn/ui', 'Recharts', 'Docker', 'Railway'],
     featured: true,
-    // Screenshots and the video are from the touchline repo's media/ folder. The
-    // video is cut from its desktop recordings (home → see why in try → try
-    // swaps → rankings and compare → suggested plan → squad builder → news),
-    // played at 1.25–2×; the poster and try image are frames from it.
+    // From docs/MODEL.md in the touchline repo (the backtest tables): the three full seasons, 2023/24 to 2025/26.
+    stats: [
+      { value: '~12%', label: 'more accurate', detail: 'than going by a player’s recent average' },
+      { value: '7–13', label: 'more points a week', detail: 'following its transfers vs. making none' },
+      { value: '3', label: 'past seasons replayed', detail: 'to test the predictions and advice' },
+    ],
+    // Screenshots and the video were captured from the demo running locally on
+    // gameweek 18 data (home → see why in try → rankings and player card →
+    // target → suggested plan → the phone app: gameweek dial, player page).
     image: {
       src: '/images/touchline/home.png',
-      alt: 'Touchline’s Home page: this week’s move, a pair of transfers worth +14.0 expected points after a −4 hit, with the captain, lineup, chips, and flagged players beside it.',
-      caption: 'Home: this week’s move and why, with the captain, lineup, and chips beside it.',
+      alt: 'Touchline’s Home page: this week’s move, a pair of transfers worth +17.2 expected points after a −4 hit, with the captain, lineup, chips, and flagged players beside it.',
+      caption: 'This week’s advice and the reasons for it.',
     },
     video: '/videos/touchline-tour.mp4',
     gallery: [
       {
-        src: '/images/touchline/transfers.png',
-        alt: 'The transfer advisor’s best move, with the points it must beat and the reasons behind it.',
-        caption: 'The best move has to beat the value of saving the transfer, plus a safety margin.',
+        src: '/images/touchline/phone.png',
+        alt: 'Four screens of the phone app: the week’s lineup on a pitch above a gameweek dial, the suggested transfers, a player’s page in his club’s colour, and a multi-week plan.',
+        caption: 'On a phone: your team, suggested transfers, a player’s page, and a plan.',
       },
       {
         src: '/images/touchline/try.png',
-        alt: 'The Try sandbox with two swaps made on the pitch, scored together: +14.0 expected points over five gameweeks after a −4 hit, with the gain per gameweek.',
-        caption: 'Try: swap players on your pitch and the model scores the whole set.',
+        alt: 'The Try sandbox with two swaps made on the pitch, scored together: +17.2 expected points over five gameweeks after a −4 hit, with the gain per gameweek and the advisor’s track record.',
+        caption: 'Swap players on the pitch and see what the changes are worth.',
       },
       {
-        src: '/images/touchline/rankings.png',
-        alt: 'Player rankings by expected points over the next five gameweeks, with start probability, ownership, fixtures, and the best swap into your squad.',
-        caption: 'Rankings over the next five gameweeks, each with the best swap into your squad.',
+        src: '/images/touchline/target.png',
+        alt: 'The Target page showing a three-transfer route to Haaland by gameweek 21 without a hit, and what it gains or gives up week by week.',
+        caption: 'Pick a player you want and see how to afford him.',
       },
       {
-        src: '/images/touchline/league.png',
-        alt: 'The league view comparing captain options and differentials against overall ownership.',
-        caption: 'Captaincy risk and differentials against every manager’s ownership.',
+        src: '/images/touchline/player.png',
+        alt: 'Player rankings with a player’s card docked beside them: expected points per gameweek, where his transfers are heading, and players who play like him.',
+        caption: 'Every player ranked by predicted points, with the details beside them.',
       },
     ],
     highlights: [
-      'A transparent projection model, written from scratch: team strength from expected goals weighted toward recent form, start and minutes probabilities from match history, per-90 rates pulled toward position averages so small samples don’t swing wildly, penalties projected separately for each club’s first-choice taker, lineups valued under FPL’s autosub rules, and an optional blend of bookmakers’ odds into each fixture’s expected goals.',
-      'Every expected-points figure splits into components you can inspect.',
-      'Decision tools on one engine: a transfer advisor weighing one, two, or (with free transfers banked) three to five moves against saving the transfer; a sandbox that scores any set of swaps you make on your pitch; replacement finders and side-by-side comparisons; a multi-week planner that can suggest a whole plan; a Wildcard/Free Hit squad builder; chip timing; and a league view of captaincy risk and differentials.',
-      'A live mode while a gameweek is being played: scores, your points with provisional bonus and projected autosubs, an estimated average, and mini-league standings re-ranked on live scores.',
-      'Checks itself: it saves its suggestion before each deadline, then scores it against what was actually done and against real points to measure bias and calibration.',
-      'News with sources: reads news feeds, FPL analysis sites, and each club’s official site (respecting robots.txt), sorts items into verified, credible, opinion, and community tiers, and tags European and cup games. Optional Claude summaries must cite the items they draw on.',
-      'A Claude chat assistant with read-only tools over the projections and transfer evaluations; any change it suggests needs a tap to confirm.',
-      'A sandboxed public demo: each visitor gets their own SQLite database with the shared data attached read-only, so nothing a visitor does can reach outside services or my data. The demo refreshes its own data each week.',
+      'Clear weekly advice: the best transfer to make, or a reason to wait, plus your captain, lineup, and chips.',
+      'Shows its working: every recommendation breaks down into the points it should gain, the reasons for and against, and how confident the model is.',
+      'My own prediction model, written from scratch. It estimates each player’s points from the quality of his chances, how likely he is to start, injuries, and upcoming opponents.',
+      'Tested on real results: I replayed three past seasons using only what was known at the time (two of them also helped tune the model). It keeps scoring itself against real points each week.',
+      'Try ideas before committing: swap players on a pitch and see the effect, plan several weeks ahead, or find a way to afford a player you want.',
+      'A Claude assistant in my private version answers questions using the model’s numbers and can update my plans, with undo.',
+      'Works on a computer or phone, with an interface designed for each.',
+      'A safe public demo: every visitor gets a private copy to play with, kept separate from my own data.',
     ],
     links: [{ label: 'live demo', href: 'https://touchline.iversonlai.dev', primary: true }],
     note: 'A personal, non-commercial project, not affiliated with or endorsed by the Premier League or Fantasy Premier League.',
     sections: [
       {
-        heading: 'one engine, every decision',
-        code: `match history · xG · fixtures · odds · news
+        heading: 'how it works',
+        code: `match history · chances · fixtures · injuries
       │
       ▼
-projection model ─────── expected points, split into components
+prediction model ─────── expected points for every player
       │
-      ├── transfer advisor   1–5 moves vs. saving the transfer
-      ├── try sandbox        your own swaps, scored as a set
-      ├── planner            multiple gameweeks ahead
-      ├── squad builder      wildcard / free hit
-      ├── chips · captaincy  timing, risk, differentials
-      ├── live               scores, bonus, autosubs
-      └── claude assistant   read-only tools, tap to confirm
+      ├── weekly advice      transfers, captain, lineup, chips
+      ├── try and plan       your own ideas, scored
+      ├── league and live    rivals, scores as they happen
+      └── claude assistant   questions and changes, with undo
       │
       ▼
-pre-deadline snapshot ── scored against real points`,
+real results ─────────── used to check and improve the model`,
       },
     ],
   },
