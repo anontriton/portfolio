@@ -390,33 +390,33 @@ static func get_cells_in_range(start_cell: Vector2i, range_value: int) -> Array[
       { value: '3', label: 'past seasons replayed', detail: 'to test the predictions and advice' },
     ],
     // Screenshots and the video were captured from the demo running locally on
-    // gameweek 18 data (home → see why in try → rankings and player card →
-    // target → suggested plan → the phone app: gameweek dial, player page).
+    // gameweek 19 data (week → see why → players and a card → target →
+    // suggested plan → on a phone: swiping between gameweeks, a player's page).
     image: {
       src: '/images/touchline/home.png',
-      alt: 'Touchline’s Home page: this week’s move, a pair of transfers worth +17.2 expected points after a −4 hit, with the captain, lineup, chips, and flagged players beside it.',
+      alt: 'Touchline’s Week page: this week’s advice, a pair of transfers worth +14.6 expected points after a −4 hit, with the reasons, the lineup on a pitch, and the gameweeks ahead beside it.',
       caption: 'This week’s advice and the reasons for it.',
     },
     video: '/videos/touchline-tour.mp4',
     gallery: [
       {
         src: '/images/touchline/phone.png',
-        alt: 'Four screens of the phone app: the week’s lineup on a pitch above a gameweek dial, the suggested transfers, a player’s page in his club’s colour, and a multi-week plan.',
+        alt: 'Four screens on a phone: the week’s lineup on a pitch, the suggested transfers, a player’s page in his club’s colour, and a multi-week plan.',
         caption: 'On a phone: your team, suggested transfers, a player’s page, and a plan.',
       },
       {
         src: '/images/touchline/try.png',
-        alt: 'The Try sandbox with two swaps made on the pitch, scored together: +17.2 expected points over five gameweeks after a −4 hit, with the gain per gameweek and the advisor’s track record.',
+        alt: 'Two swaps marked on the pitch, which add 4.1 expected points this week, with the reasons for and against above it.',
         caption: 'Swap players on the pitch and see what the changes are worth.',
       },
       {
         src: '/images/touchline/target.png',
-        alt: 'The Target page showing a three-transfer route to Haaland by gameweek 21 without a hit, and what it gains or gives up week by week.',
+        alt: 'A three-transfer route to Haaland by gameweek 21 without a hit, and the points it gives up.',
         caption: 'Pick a player you want and see how to afford him.',
       },
       {
         src: '/images/touchline/player.png',
-        alt: 'Player rankings with a player’s card docked beside them: expected points per gameweek, where his transfers are heading, and players who play like him.',
+        alt: 'Players ranked by predicted points with their next fixtures, and one player’s card open beside them: expected points per gameweek and his recent matches.',
         caption: 'Every player ranked by predicted points, with the details beside them.',
       },
     ],
